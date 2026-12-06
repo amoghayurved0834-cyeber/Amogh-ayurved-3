@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amogh Ayurved | Online Consultation</title>
+<style>
+:root{--green:#245b43;--deep:#173e2e;--mint:#edf5ef;--gold:#c59a45;--ink:#203329;--muted:#66766c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f5f7f3;color:var(--ink)}
+header{background:linear-gradient(120deg,#173e2e,#367653);color:white;padding:28px 18px;text-align:center}
+.logo{font-size:12px;letter-spacing:3px;color:#e8d7ad}h1{margin:8px 0;font-size:30px;letter-spacing:1px}.sub{margin:5px 0;color:#e7eee8}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+nav button,.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+nav button{background:#ffffff20;color:white;border:1px solid #ffffff55}nav button.active{background:white;color:var(--deep)}
+main{max-width:900px;margin:24px auto;padding:0 14px}.card{background:white;border:1px solid #e1e8e1;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 6px 24px #173e2e0b}
+h2{margin:0 0 8px;color:var(--deep)}.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin:12px 0}label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8ce;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}.btn{background:var(--green);color:white}.btn.secondary{background:#edf5ef;color:var(--deep);border:1px solid #cbdccf}.btn.gold{background:var(--gold);color:#1d2c20}
+.fee{display:flex;align-items:center;justify-content:space-between;background:var(--mint);padding:16px;border-radius:12px;margin:15px 0}.amount{font-size:28px;font-weight:800;color:var(--green)}
+.upi{font-weight:700;word-break:break-all}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.notice{background:#fff8e9;border-left:4px solid var(--gold);padding:12px;border-radius:8px;font-size:13px;line-height:1.5}
+.hidden{display:none}.success{background:#edf7ef;padding:12px;border-radius:10px;color:#245b43;margin-top:12px;display:none}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:25px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🌿 AYURVEDA • WELLNESS • CARE</div>
+  <h1>AMOGH AYURVED</h1>
+  <p class="sub">Online Ayurvedic Consultation & Panchkarma Center</p>
+  <p class="sub"><b>Dr. Chanchal Sharma</b> · BAMS | आयुर्वेद चिकित्सक</p>
+  <p class="sub">Goner Road, Jaipur, Rajasthan</p>
+  <nav>
+    <button id="patientTab" class="active" onclick="showTab('patient')">मरीज रजिस्ट्रेशन</button>
+    <button id="doctorTab" onclick="showTab('doctor')">Doctor Dashboard (Preview)</button>
+  </nav>
+</header>
+<main>
+<section id="patient">
+  <div class="card">
+    <h2>Online Consultation Registration</h2>
+    <p class="muted">अपनी जानकारी भरें। डॉक्टर आपकी जानकारी देखकर WhatsApp पर आगे संपर्क कर सकेंगे।</p>
+    <form id="consultForm">
+      <div class="grid">
+        <div class="field"><label for="name">मरीज का नाम *</label><input id="name" required placeholder="पूरा नाम"></div>
+        <div class="field"><label for="age">उम्र *</label><input id="age" type="number" min="1" max="120" required placeholder="उम्र"></div>
+        <div class="field"><label for="gender">लिंग</label><select id="gender"><option>चुनें</option><option>पुरुष</option><option>महिला</option><option>अन्य</option></select></div>
+        <div class="field"><label for="phone">मरीज का मोबाइल नंबर *</label><input id="phone" type="tel" required placeholder="10 अंकों का नंबर" pattern="[0-9+\-\s]{10,15}"></div>
+      </div>
+      <div class="field"><label for="problem">मुख्य समस्या / लक्षण *</label><textarea id="problem" required placeholder="समस्या, लक्षण और कब से हैं, बताएं"></textarea></div>
+      <div class="grid">
+        <div class="field"><label for="duration">समस्या कितने समय से है?</label><input id="duration" placeholder="जैसे 3 महीने"></div>
+        <div class="field"><label for="history">पुरानी बीमारी / चल रही दवाइयाँ</label><input id="history" placeholder="यदि लागू हो"></div>
+      </div>
+      <div class="field"><label for="report">रिपोर्ट / पर्ची (वैकल्पिक)</label><input id="report" type="file" accept="image/*,.pdf"></div>
+      <div class="notice">कृपया केवल आवश्यक जानकारी साझा करें। यह फॉर्म अभी जानकारी को सुरक्षित सर्वर पर सेव नहीं करता। फाइल WhatsApp में अपने आप attach नहीं होगी; उसे WhatsApp चैट में अलग से जोड़ें।</div>
+      <div class="actions"><button class="btn" type="submit">आगे बढ़ें</button></div>
+      <div id="formMsg" class="success"></div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Consultation Payment</h2>
+    <div class="fee"><div><b>Online Consultation Fee</b><div class="muted">UPI Payment</div></div><div class="amount">₹500</div></div>
+    <div class="field"><label>UPI ID</label><div class="upi">chanchalsharma0834@okaxis</div></div>
+    <div class="actions">
+      <button class="btn gold" onclick="payUPI()">Pay ₹500 via UPI</button>
+      <button class="btn secondary" onclick="copyUPI()">Copy UPI ID</button>
+    </div>
+    <p class="muted">पेमेंट करने के बाद UPI ऐप की रसीद/स्क्रीनशॉट WhatsApp पर भेजें। भुगतान की पुष्टि क्लिनिक द्वारा की जाएगी।</p>
+    <div class="notice">यह UPI लिंक पेमेंट ऐप खोलने का प्रयास करेगा। वास्तविक पेमेंट गेटवे, ऑटोमैटिक पेमेंट सत्यापन और रिफंड सुविधा अभी सेटअप नहीं हैं।</div>
+  </div>
+  <div class="card">
+    <h2>WhatsApp पर संपर्क करें</h2>
+    <p class="muted">रजिस्ट्रेशन और पेमेंट के बाद डॉक्टर को WhatsApp संदेश भेजें। पेमेंट स्क्रीनशॉट और रिपोर्ट चैट में attach करें।</p>
+    <button class="btn" onclick="sendWhatsApp()">WhatsApp Consultation</button>
+    <p class="muted">WhatsApp नंबर: <a href="https://wa.me/918209670264" target="_blank" rel="noopener">+91 82096 70264</a></p>
+  </div>
+</section>
+<section id="doctor" class="hidden">
+  <div class="card">
+    <h2>Doctor Dashboard – Preview</h2>
+    <p class="muted">यह केवल स्क्रीन का नमूना है। मरीजों के रिकॉर्ड अलग-अलग डिवाइस पर देखने, सुरक्षित लॉगिन, prescription जारी करने और follow-up manage करने के लिए backend/database तथा सुरक्षित hosting जोड़नी होगी।</p>
+    <div class="notice">इस डेमो में कोई मरीज रिकॉर्ड सर्वर पर सेव या डॉक्टर को स्वतः उपलब्ध नहीं होता। वास्तविक मेडिकल रिकॉर्ड के लिए सुरक्षित, access-controlled सिस्टम जरूरी है।</div>
+    <h3>Dashboard में प्रस्तावित सुविधाएँ</h3>
+    <ul><li>नए consultation requests</li><li>मरीज की medical history और रिपोर्ट</li><li>पेमेंट verification status</li><li>डॉक्टर की सलाह / prescription</li><li>Follow-up तारीख और नोट्स</li></ul>
+    <p><b>डॉक्टर संपर्क:</b> WhatsApp 8209670264</p>
+  </div>
+</section>
+</main>
+<footer>AMOGH AYURVED · Goner Road, Jaipur<br>यह प्रारंभिक वेबसाइट डेमो है, लाइव मेडिकल/पेमेंट सिस्टम नहीं।</footer>
+<script>
+let patientData={};
+function showTab(which){
+ document.getElementById('patient').classList.toggle('hidden',which!=='patient');
+ document.getElementById('doctor').classList.toggle('hidden',which!=='doctor');
+ document.getElementById('patientTab').classList.toggle('active',which==='patient');
+ document.getElementById('doctorTab').classList.toggle('active',which==='doctor');
+}
+document.getElementById('consultForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ patientData={
+  name:document.getElementById('name').value.trim(),
+  age:document.getElementById('age').value,
+  gender:document.getElementById('gender').value,
+  phone:document.getElementById('phone').value.trim(),
+  problem:document.getElementById('problem').value.trim(),
+  duration:document.getElementById('duration').value.trim(),
+  history:document.getElementById('history').value.trim()
+ };
+ const m=document.getElementById('formMsg');
+ m.style.display='block';m.textContent='जानकारी तैयार है। अब UPI पेमेंट करें और WhatsApp पर विवरण भेजें।';
+});
+function payUPI(){
+ const url='upi://pay?pa=chanchalsharma0834@okaxis&pn=Amogh%20Ayurved&am=500&cu=INR&tn=Ayurvedic%20Consultation';
+ window.location.href=url;
+}
+function copyUPI(){
+ if(navigator.clipboard){navigator.clipboard.writeText('chanchalsharma0834@okaxis').then(()=>alert('UPI ID कॉपी हो गई।')).catch(()=>alert('UPI ID: chanchalsharma0834@okaxis'))}
+ else alert('UPI ID: chanchalsharma0834@okaxis');
+}
+function sendWhatsApp(){
+ if(!patientData.name){alert('पहले मरीज रजिस्ट्रेशन फॉर्म भरकर आगे बढ़ें।');showTab('patient');return;}
+ const msg='Namaste Amogh Ayurved, mujhe online consultation chahiye.%0AName: '+encodeURIComponent(patientData.name)+'%0AAge: '+encodeURIComponent(patientData.age)+'%0AGender: '+encodeURIComponent(patientData.gender)+'%0APhone: '+encodeURIComponent(patientData.phone)+'%0AProblem: '+encodeURIComponent(patientData.problem)+'%0ADuration: '+encodeURIComponent(patientData.duration)+'%0AMedical history/medicines: '+encodeURIComponent(patientData.history)+'%0AConsultation fee: Rs 300. Main payment receipt aur reports chat mein attach karunga.';
+ window.open('https://wa.me/918209670264?text='+msg,'_blank');
+}
+</script>
+</body>
+</html>
